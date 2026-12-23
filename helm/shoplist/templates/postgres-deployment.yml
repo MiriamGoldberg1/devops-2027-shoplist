@@ -21,9 +21,16 @@ spec:
                 name: postgres-secret
           ports:
             - containerPort: 5432
+          resources:
+            requests:
+              cpu: {{ .Values.postgres.resources.requests.cpu | quote }}
+              memory: {{ .Values.postgres.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.postgres.resources.limits.cpu | quote }}
+              memory: {{ .Values.postgres.resources.limits.memory }}
           readinessProbe:
             exec:
-              command: ["pg_isready", "-U", "shopuser", "-d", "shoplist"]
+              command: ["pg_isready", "-U", {{ .Values.postgres.user | quote }}, "-d", {{ .Values.postgres.database | quote }}]
             initialDelaySeconds: 5
             periodSeconds: 10
           volumeMounts:

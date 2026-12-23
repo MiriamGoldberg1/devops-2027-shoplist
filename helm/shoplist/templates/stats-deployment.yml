@@ -4,7 +4,7 @@ metadata:
   name: stats
   namespace: {{ .Release.Namespace }}
 spec:
-  replicas: 	{{ .Values.stats.replicas }}
+  replicas: {{ .Values.stats.replicas }}
   selector:
     matchLabels:
       app: stats
@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
         - name: stats
-          image: {{ .Values.stats.image }}
-          imagePullPolicy: {{ .Values.stats.imagePullPolicy }}
+          image: {{ .Values.stats.image.repository }}:{{ .Values.stats.image.tag }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
           env:
             - name: BACKEND_URL
               valueFrom:
@@ -24,10 +24,17 @@ spec:
                   name: app-config
                   key: BACKEND_URL
           ports:
-            - containerPort: {{ .Values.stats.containerPort }}
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: {{ .Values.stats.resources.requests.cpu | quote }}
+              memory: {{ .Values.stats.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.stats.resources.limits.cpu | quote }}
+              memory: {{ .Values.stats.resources.limits.memory }}
           readinessProbe:
             httpGet:
               path: /health
-              port: {{ .Values.stats.containerPort }}
+              port: 3000
             initialDelaySeconds: 5
             periodSeconds: 10

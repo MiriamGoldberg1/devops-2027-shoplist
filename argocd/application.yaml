@@ -1,0 +1,22 @@
+# argocd/application.yaml - the standing order card
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shoplist
+  namespace: argocd             # Argo CD reads cards from here
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/MiriamGoldberg1/devops-2027-shoplist.git
+    targetRevision: main
+    path: helm/shoplist
+    helm:
+      valueFiles: [values-registry.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]
