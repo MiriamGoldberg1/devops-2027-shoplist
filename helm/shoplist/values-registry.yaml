@@ -6,17 +6,17 @@ imagePullPolicy: IfNotPresent   # a commit id never changes, so a local copy is 
 backend:
   image:
     repository: ghcr.io/miriamgoldberg1/shoplist-backend
-    tag: latest                 # only a fallback. Pass the commit id with --set
+    tag: "3aa4ea6"
 
 stats:
   image:
     repository: ghcr.io/miriamgoldberg1/shoplist-stats
-    tag: latest
+    tag: "3aa4ea6"
 
 frontend:
   image:
     repository: ghcr.io/miriamgoldberg1/shoplist-frontend
-    tag: latest
+    tag: "3aa4ea6"
 
 postgres:
   password: shoppass            # training password only. values.yaml has no default (lesson 7, bonus)
